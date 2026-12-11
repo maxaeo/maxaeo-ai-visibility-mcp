@@ -1,7 +1,7 @@
 {
   "name": "maxaeo-ai-visibility",
   "displayName": "MaxAEO AI Visibility",
-  "description": "AI search visibility checks: ask ChatGPT, Perplexity, Gemini, Google AI Mode, DeepSeek and Doubao buyer questions live, then see if your brand is recommended, its rank vs competitors, and which sources AI cites (GEO / AEO).",
+  "description": "AI search visibility checks: ask ChatGPT, Perplexity, Gemini, Google AI Mode, Claude and Copilot buyer questions live, then see if your brand is recommended, its rank vs competitors, and which sources AI cites (GEO / AEO).",
   "version": "1.0.0",
   "author": {
     "name": "MaxAEO",

@@ -1,6 +1,6 @@
 ---
 name: ai-visibility
-description: Check whether AI assistants recommend a brand — asks real ChatGPT, Perplexity, Gemini, Google AI Mode, DeepSeek, Doubao, Qwen and other AI platforms the questions buyers ask, then reports who gets recommended, the brand's rank, competitors, and which websites the AI cites. Use for GEO / AEO / LLM visibility audits, brand mention tracking, competitor share-of-voice in AI answers, and finding which sources to publish on. 检查品牌在豆包、DeepSeek、元宝、千问、ChatGPT 等 AI 回答里有没有被推荐、排第几、引用了哪些网站（GEO 优化）。
+description: Check whether AI assistants recommend a brand — asks real ChatGPT, Perplexity, Gemini, Google AI Mode, Claude, Copilot and other AI platforms the questions buyers ask, then reports who gets recommended, the brand's rank, competitors, and which websites the AI cites. Use for GEO / AEO / LLM visibility audits, brand mention tracking, competitor share-of-voice in AI answers, and finding which sources to publish on.
 ---
 
 # AI Visibility Check
@@ -11,7 +11,7 @@ Data comes from the MaxAEO MCP server (`maxaeo` in this plugin). Reply in the us
 
 ## 1. Pin down the brand and market (at most one question)
 
-Need: brand name (+ aliases / other-language names), what it sells, and which market (China or overseas). If the user's message or the repo/website in context already says this, don't ask. Otherwise ask once, in one line.
+Need: brand name (+ aliases / other-language names), what it sells, and which market or country. If the user's message or the repo/website in context already says this, don't ask. Otherwise ask once, in one line.
 
 ## 2. Write the questions yourself
 
@@ -27,7 +27,7 @@ If the user gave questions, use theirs verbatim. One extra reputation question (
 
 Call `list_platforms` first for live credit prices and typical wait times (`p50_duration_seconds`).
 
-- Platforms the user named → use those. Otherwise: market China → doubao, deepseek, yuanbao, qianwen; overseas → chatgpt, perplexity, gemini, google-ai-mode.
+- Platforms the user named → use those. Otherwise: chatgpt, perplexity, gemini, google-ai-mode; for a market where buyers use other assistants, pick from `list_platforms` by `region`.
 - Use priority 2 (standard) unless the user is in a hurry.
 
 Tell the user the plan in one line before submitting: N questions × M platforms ≈ X credits, failed runs are not charged, expected wait ≈ the slowest platform's p50. Then go — don't wait for a second confirmation unless the cost is above 100 credits.
@@ -54,7 +54,7 @@ Write `ai-visibility-report-<brand>-<YYYYMMDD>.md` in the working directory:
 2. Table: question × platform → mentioned / rank / top 3 brands named.
 3. Competitor leaderboard: brand, times recommended, average rank.
 4. Top cited domains (count, which platforms), brand's own site yes/no.
-5. 2–3 actions tied to the evidence, e.g. "Perplexity cited 3 G2 comparison pages and none list you → get a G2 profile with real reviews", "DeepSeek's sources were all Zhihu → answer the top Zhihu question with data". White-hat only: no fake reviews, no posing as users.
+5. 2–3 actions tied to the evidence, e.g. "Perplexity cited 3 G2 comparison pages and none list you → get a G2 profile with real reviews", "ChatGPT's sources were mostly Reddit threads → answer the top thread openly, with data". White-hat only: no fake reviews, no posing as users.
 6. Raw answers in a collapsed appendix.
 
 Then give the user the verdict and actions in chat (short) and the file path.
@@ -65,4 +65,4 @@ Then give the user the verdict and actions in chat (short) and the file path.
 
 - New MaxAEO accounts get 100 free credits; most platforms cost 3 credits per successful run (see `list_platforms`). Failed runs are free.
 - First connection opens a browser to sign in to MaxAEO (OAuth). No API key needed.
-- If a call returns error 1023 / insufficient credits, tell the user plainly and give the top-up page: https://maxaeo.ai/developers/pricing (China: https://maxaeo.cn/developers/pricing).
+- If a call returns error 1023 / insufficient credits, tell the user plainly and give the top-up page: https://maxaeo.ai/developers/pricing.
